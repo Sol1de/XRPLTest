@@ -4,15 +4,15 @@ import env from '#env'
 
 class XRPLClient {
 
-    private client: Client
+    private _client: Client
 
     constructor() {
-        this.client = new Client(env.SERVER_URL)
+        this._client = new Client(env.SERVER_URL)
     }
 
     public async init() {
         try {
-            await this.client.connect()
+            await this._client.connect()
             logger.info('Connected to XRPL server')
         } catch (error) {
             logger.error(`Failed to connect to XRPL server: ${error}`)
@@ -20,6 +20,11 @@ class XRPLClient {
         }
         return this
     }
+
+    // Getters
+    get client() {
+        return this._client
+    }
 }
 
-export default await new XRPLClient()
+export default new XRPLClient()

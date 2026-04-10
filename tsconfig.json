@@ -18,6 +18,9 @@
       "#clients/*": [
         "./src/clients/*.client.ts"
       ],
+      "#services/*": [
+        "./src/services/*.service.ts"
+      ],
       "#logger": [
         "./src/logger.ts"
       ]

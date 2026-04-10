@@ -1,9 +1,11 @@
 import logger from '#logger'
-import env from '#env'
 import XRPLClient from '#clients/xrpl'
+import WalletService from '#services/wallet'
 
-XRPLClient.init().then(client => {
-    logger.info('XRPL Client initialized successfully!')
-}).catch(error => {
-    logger.error(`Failed to initialize XRPL Client: ${error}`)
-})
+try {
+    await XRPLClient.init()
+    await WalletService.init(XRPLClient.client)
+} catch (error) {
+    logger.error(`Startup failed: ${error}`)
+    process.exit(1)
+}

@@ -26,6 +26,10 @@
     "#clients/*": {
       "source": "./src/clients/*.client.ts",
       "default": "./dist/src/clients/*.client.js"
+    },
+    "#services/*": {
+      "source": "./src/services/*.service.ts",
+      "default": "./dist/src/services/*.service.js"
     }
   },
   "keywords": [],
